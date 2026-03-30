@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging table for orders"
+    columns:
+      - name: order_id
+        description: "Primary key of orders"
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "ID of the customer who placed the order"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')   # référence à la table cible
+              field: customer_id         # colonne correspondante dans stg_customers
+
+      - name: customer_name
+        description: "Name of the customer"
+        tests:
+          - not_null
+
+      - name: ordered_at
+        description: "Date when the order was placed"
+        tests:
+          - not_null
+
+      - name: amount
+        description: "Order amount"
+        tests:
+          - not_null

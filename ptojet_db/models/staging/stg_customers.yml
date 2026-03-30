@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Staging table for customers"
+    columns:
+      - name: customer_id
+        description: "Primary key of customers"
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        description: "Name of the customer"
+        tests:
+          - not_null
+
+      - name: email
+        description: "Customer email address"
+        tests:
+          - not_null
+          - unique
